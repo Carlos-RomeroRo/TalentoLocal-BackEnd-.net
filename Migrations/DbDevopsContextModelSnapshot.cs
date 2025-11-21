@@ -57,6 +57,37 @@ namespace TalentoLocal.Migrations
                     b.ToTable("Evaluations", "TalentoLocal");
                 });
 
+            modelBuilder.Entity("TalentoLocal.Models.Favorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("create_at");
+
+                    b.Property<int>("OfferId")
+                        .HasColumnType("int")
+                        .HasColumnName("offer_id");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OfferId");
+
+                    b.HasIndex("UserId", "OfferId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites", "TalentoLocal");
+                });
+
             modelBuilder.Entity("TalentoLocal.Models.Offer", b =>
                 {
                     b.Property<int>("Id")
@@ -371,6 +402,17 @@ namespace TalentoLocal.Migrations
                         .IsRequired();
 
                     b.Navigation("Postulation");
+                });
+
+            modelBuilder.Entity("TalentoLocal.Models.Favorite", b =>
+                {
+                    b.HasOne("TalentoLocal.Models.Offer", "Offer")
+                        .WithMany()
+                        .HasForeignKey("OfferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Offer");
                 });
 
             modelBuilder.Entity("TalentoLocal.Models.Offer", b =>
