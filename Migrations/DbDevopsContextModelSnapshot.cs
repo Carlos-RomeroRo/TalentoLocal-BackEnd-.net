@@ -74,8 +74,9 @@ namespace TalentoLocal.Migrations
                         .HasColumnType("int")
                         .HasColumnName("offer_id");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int")
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)")
                         .HasColumnName("user_id");
 
                     b.HasKey("Id");
@@ -350,8 +351,9 @@ namespace TalentoLocal.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("update_at");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int")
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("user_id");
 
                     b.HasKey("Id");
