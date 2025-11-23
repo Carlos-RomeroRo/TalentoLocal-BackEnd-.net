@@ -332,7 +332,6 @@ namespace TalentoLocal.Migrations
                         .HasColumnName("create_at");
 
                     b.Property<string>("DocumentFile")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("document_file");
 
