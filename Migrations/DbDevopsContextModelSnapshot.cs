@@ -115,8 +115,9 @@ namespace TalentoLocal.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("closing_date");
 
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int")
+                    b.Property<string>("CompanyId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("company_id");
 
                     b.Property<string>("ContractType")
