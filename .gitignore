@@ -338,6 +338,13 @@ OpenCover/
 # Azure Stream Analytics local run output
 ASALocalRun/
 
+# Secrets / Sensitive configuration
+appsettings.json
+appsettings.Development.json
+appsettings.Local.json
+*.env
+
+
 # MSBuild Binary and Structured Log
 *.binlog
 
